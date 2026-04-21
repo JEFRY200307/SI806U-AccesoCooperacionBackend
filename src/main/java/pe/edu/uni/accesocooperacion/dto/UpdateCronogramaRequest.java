@@ -5,8 +5,9 @@ import java.time.LocalDate;
 
 public record UpdateCronogramaRequest(
         String actividad,
-        @NotNull LocalDate fechaInicio,
-        @NotNull LocalDate fechaFin,
+        @NotNull(message = "fechaInicio es obligatoria")
+        LocalDate fechaInicio,
+        @NotNull(message = "fechaFin es obligatoria")
+        LocalDate fechaFin,
         String observacion) {
 }
-

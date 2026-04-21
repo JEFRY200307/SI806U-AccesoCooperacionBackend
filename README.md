@@ -35,11 +35,17 @@ En caso de error:
 
 ## Configuracion
 
-Variables de entorno opcionales:
+Variables de entorno recomendadas (produccion/CI):
 
-- `DB_URL` (por defecto: `jdbc:sqlserver://localhost:1433;databaseName=acceso_cooperacion;encrypt=true;trustServerCertificate=true`)
-- `DB_USERNAME` (por defecto: `sa`)
-- `DB_PASSWORD` (por defecto: `YourStrong!Passw0rd`)
+- `DB_URL` (ejemplo: `jdbc:sqlserver://localhost:1433;databaseName=acceso_cooperacion;encrypt=true;trustServerCertificate=true`)
+- `DB_USERNAME` (ejemplo: `sa`)
+- `DB_PASSWORD` (tu password real de SQL Server)
+
+Para desarrollo local tambien puedes usar `.env` (no se versiona):
+
+1. Copia `.env.example` a `.env`.
+2. Completa `DB_USERNAME` y `DB_PASSWORD`.
+3. Ejecuta la app normalmente.
 
 ## Endpoints principales
 
@@ -82,3 +88,8 @@ Variables de entorno opcionales:
 ```powershell
 .\mvnw.cmd test
 ```
+
+## Swagger
+
+- UI: `http://localhost:8080/docs`
+- OpenAPI JSON: `http://localhost:8080/api-docs`

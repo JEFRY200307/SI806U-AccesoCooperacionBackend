@@ -1,5 +1,7 @@
 package pe.edu.uni.accesocooperacion.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,11 +24,13 @@ import pe.edu.uni.accesocooperacion.service.ConcursoService;
 @RestController
 @RequestMapping("/api/concursos")
 @RequiredArgsConstructor
+@Tag(name = "Concursos", description = "Consulta y mantenimiento de cronogramas y documentos")
 public class ConcursoController {
 
     private final ConcursoService concursoService;
 
     @GetMapping("/{concursoId}/postulacion")
+    @Operation(summary = "Consultar postulacion por concurso")
     public ResponseEntity<ApiResponse<ConcursoPostulacionResponse>> obtenerPostulacionPorConcurso(
             @PathVariable Integer concursoId) {
         ConcursoPostulacionResponse data = concursoService.obtenerPostulacionPorConcurso(concursoId);
@@ -34,6 +38,7 @@ public class ConcursoController {
     }
 
     @PutMapping("/{concursoId}/cronogramas/{cronogramaId}")
+    @Operation(summary = "Actualizar cronograma")
     public ResponseEntity<ApiResponse<CronogramaResponse>> actualizarCronograma(
             @PathVariable Integer concursoId,
             @PathVariable Integer cronogramaId,
@@ -43,6 +48,7 @@ public class ConcursoController {
     }
 
     @PostMapping("/{concursoId}/documentos")
+    @Operation(summary = "Agregar documento")
     public ResponseEntity<ApiResponse<DocumentoPostulacionResponse>> crearDocumento(
             @PathVariable Integer concursoId,
             @Valid @RequestBody DocumentoPostulacionRequest request) {
@@ -51,6 +57,7 @@ public class ConcursoController {
     }
 
     @PutMapping("/{concursoId}/documentos/{documentoId}")
+    @Operation(summary = "Actualizar documento")
     public ResponseEntity<ApiResponse<DocumentoPostulacionResponse>> actualizarDocumento(
             @PathVariable Integer concursoId,
             @PathVariable Integer documentoId,

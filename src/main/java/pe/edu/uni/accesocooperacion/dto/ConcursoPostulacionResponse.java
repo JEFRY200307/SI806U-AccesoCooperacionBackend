@@ -13,6 +13,9 @@ public record ConcursoPostulacionResponse(
         LocalDate fechaCierre,
         String estado,
         String fuente,
+        Integer year,
+        String period,
+        String lineReference,
         List<CronogramaResponse> cronogramas,
         List<DocumentoPostulacionResponse> documentos) {
 }

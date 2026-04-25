@@ -1,5 +1,6 @@
 package pe.edu.uni.accesocooperacion.payload;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -15,5 +16,6 @@ public class ApiError {
 
     private String code;
     private String message;
+    private List<ApiErrorDetail> details;
 }
 

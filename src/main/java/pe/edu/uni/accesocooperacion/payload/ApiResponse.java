@@ -1,5 +1,6 @@
 package pe.edu.uni.accesocooperacion.payload;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -26,10 +27,14 @@ public class ApiResponse<T> {
     }
 
     public static <T> ApiResponse<T> fail(String code, String message) {
+        return fail(code, message, null);
+    }
+
+    public static <T> ApiResponse<T> fail(String code, String message, List<ApiErrorDetail> details) {
         return ApiResponse.<T>builder()
                 .success(false)
                 .data(null)
-                .errors(ApiError.builder().code(code).message(message).build())
+                .errors(ApiError.builder().code(code).message(message).details(details).build())
                 .build();
     }
 }

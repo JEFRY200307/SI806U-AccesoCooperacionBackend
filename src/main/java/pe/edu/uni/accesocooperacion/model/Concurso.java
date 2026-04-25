@@ -56,6 +56,15 @@ public class Concurso {
     @Column(name = "fuente", length = 100)
     private String fuente;
 
+    @Column(name = "anio")
+    private Integer year;
+
+    @Column(name = "periodo", length = 2)
+    private String period;
+
+    @Column(name = "line_reference", length = 100)
+    private String lineReference;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
